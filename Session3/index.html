@@ -1,13 +1,286 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Session Three</title>
-  </head>
-  <body>
-    <h1>Javascript Array and Object</h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 3 | Arrays, Objects, Destructuring & Rest/Spread</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --border: #334155;
+      --code-bg: #090d16;
+    }
 
-    <script src="script.js"></script>
-  </body>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .nav-sessions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .console-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1e293b 100%);
+      border: 1px solid #4338ca;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .console-icon {
+      font-size: 2rem;
+    }
+
+    .console-text h3 {
+      font-size: 1.1rem;
+      color: #a5b4fc;
+      margin-bottom: 0.25rem;
+    }
+
+    .console-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .console-text kbd {
+      background-color: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+      font-family: monospace;
+      color: #38bdf8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: #38bdf8;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    .react-tip {
+      background-color: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #fef3c7;
+    }
+
+    .react-tip strong {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Session 03</span>
+      <h1>Modern Arrays, Objects & ES6+ Features</h1>
+      <p class="subtitle">Mastering higher-order methods, immutability, destructuring, and the spread/rest operator.</p>
+
+      <nav class="nav-sessions">
+        <a class="nav-link" href="../Session1/index.html">Session 1: Fundamentals</a>
+        <a class="nav-link" href="../Session2/index.html">Session 2: Functions & Scope</a>
+        <a class="nav-link active" href="../Session3/index.html">Session 3: Arrays & Objects</a>
+        <a class="nav-link" href="../Session4/index.html">Session 4: Async & APIs</a>
+      </nav>
+    </header>
+
+    <div class="console-banner">
+      <div class="console-icon">💻</div>
+      <div class="console-text">
+        <h3>Inspect the DevTools Console</h3>
+        <p>All array transformations, object lookups, destructuring, and spread operations are logged to the browser console. Press <kbd>F12</kbd> or <kbd>Ctrl + Shift + I</kbd> to inspect.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>📊 1. Higher-Order Array Methods</h2>
+        <ul>
+          <li><code>.map()</code> for transforming arrays</li>
+          <li><code>.filter()</code> for subset selection and deletion</li>
+          <li><code>.find()</code> & <code>.findIndex()</code> for lookup</li>
+          <li><code>.reduce()</code> for data aggregation</li>
+        </ul>
+        <div class="react-tip">
+          <strong>React Connection:</strong> <code>.map()</code> is used constantly to render dynamic lists in JSX: <code>items.map(item =&gt; &lt;Card key=&#123;item.id&#125; ... /&gt;)</code>.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🛡️ 2. Array Immutability</h2>
+        <ul>
+          <li>Why mutating state directly breaks React re-renders</li>
+          <li>Non-mutating methods: <code>map</code>, <code>filter</code>, <code>slice</code>, <code>concat</code></li>
+          <li>Immutable additions & deletions via spread <code>[...items, newItem]</code></li>
+        </ul>
+        <div class="react-tip">
+          <strong>React Connection:</strong> React state must never be mutated directly (e.g. <code>state.push()</code> ❌). Always create new copies!
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧩 3. Destructuring Assignment</h2>
+        <ul>
+          <li>Object Destructuring: <code>const &#123; name, age &#125; = user</code></li>
+          <li>Renaming & Default Values: <code>const &#123; name: userName = "Guest" &#125; = props</code></li>
+          <li>Array Destructuring: <code>const [state, setState] = useState()</code></li>
+        </ul>
+        <div class="react-tip">
+          <strong>React Connection:</strong> Component props are unpacked with object destructuring, and React Hooks use array destructuring.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>✨ 4. Spread & Rest Operators</h2>
+        <ul>
+          <li>Spread (<code>...</code>) for shallow copying objects & arrays</li>
+          <li>Immutable object property updates: <code>&#123; ...user, age: 25 &#125;</code></li>
+          <li>Rest operator for gathering remaining items/props</li>
+        </ul>
+        <div class="react-tip">
+          <strong>React Connection:</strong> <code>&#123; ...prev, [name]: value &#125;</code> is the standard pattern for handling multi-input forms in React.
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>JavaScript for React Curriculum &bull; Designed for student mastery & practical application.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>

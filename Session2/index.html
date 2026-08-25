@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 2 | Functions, Scope & Arrow Functions</title>
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1d4ed8;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --border: #334155;
+      --code-bg: #090d16;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(59, 130, 246, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .nav-sessions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .console-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1e293b 100%);
+      border: 1px solid #4338ca;
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .console-icon {
+      font-size: 2rem;
+    }
+
+    .console-text h3 {
+      font-size: 1.1rem;
+      color: #a5b4fc;
+      margin-bottom: 0.25rem;
+    }
+
+    .console-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .console-text kbd {
+      background-color: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.15rem 0.4rem;
+      font-family: monospace;
+      color: #38bdf8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: #38bdf8;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    .react-tip {
+      background-color: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #fef3c7;
+    }
+
+    .react-tip strong {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Session 02</span>
+      <h1>Functions, Scope & Arrow Functions</h1>
+      <p class="subtitle">Mastering modern function syntax, lexical scoping, closures, and string interpolation.</p>
+
+      <nav class="nav-sessions">
+        <a class="nav-link" href="../Session1/index.html">Session 1: Fundamentals</a>
+        <a class="nav-link active" href="../Session2/index.html">Session 2: Functions & Scope</a>
+        <a class="nav-link" href="../Session3/index.html">Session 3: Arrays & Objects</a>
+        <a class="nav-link" href="../Session4/index.html">Session 4: Async & APIs</a>
+      </nav>
+    </header>
+
+    <div class="console-banner">
+      <div class="console-icon">💻</div>
+      <div class="console-text">
+        <h3>Inspect the DevTools Console</h3>
+        <p>All function executions, scope tests, and string methods are logged to the browser console. Press <kbd>F12</kbd> or <kbd>Ctrl + Shift + I</kbd> to explore.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>🛠️ 1. Functions & Parameters</h2>
+        <ul>
+          <li>Function Declarations vs Expressions</li>
+          <li>Default Parameters (<code>param = "default"</code>)</li>
+          <li>Return statements and pure functions</li>
+        </ul>
+        <div class="react-tip">
+          <strong>React Connection:</strong> Functional React components are JavaScript functions that accept props and return JSX.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🏹 2. Arrow Functions (ES6)</h2>
+        <ul>
+          <li>Concise arrow syntax <code>() =&gt; &#123;&#125;</code></li>
+          <li>Implicit return expressions <code>(a, b) =&gt; a + b</code></li>
+          <li>Returning Object Literals <code>() =&gt; (&#123; key: val &#125;)</code></li>
+        </ul>
+        <div class="react-tip">
+          <strong>React Connection:</strong> Arrow functions are universally used for event handlers (e.g. <code>onClick=&#123;() =&gt; handleClick(id)&#125;</code>) and state updates.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔍 3. Scope & Closures</h2>
+        <ul>
+          <li>Global vs Function vs Block Scope</li>
+          <li>Lexical Scoping (Inner functions accessing outer scope)</li>
+          <li>Closures and State Persistence</li>
+        </ul>
+        <div class="react-tip">
+          <strong>React Connection:</strong> React Hooks (like <code>useState</code> and <code>useEffect</code>) rely fundamentally on JavaScript closures.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>✨ 4. Strings & Template Literals</h2>
+        <ul>
+          <li>Template Literals (<code>`Hello, $&#123;name&#125;`</code>)</li>
+          <li>Multi-line strings and expression evaluation</li>
+          <li>Methods: <code>trim()</code>, <code>toLowerCase()</code>, <code>includes()</code></li>
+        </ul>
+        <div class="react-tip">
+          <strong>React Connection:</strong> Template literals are essential for dynamic CSS classes: <code>className=&#123;`btn $&#123;isActive ? 'btn-active' : ''&#125;`&#125;</code>.
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>JavaScript for React Curriculum &bull; Designed for student mastery & practical application.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
